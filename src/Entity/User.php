@@ -92,7 +92,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $this->passwordHistories = new ArrayCollection();
         $this->loginLogs = new ArrayCollection();
+        $this->demander = new ArrayCollection();
+        $this->usersDemande = new ArrayCollection();
+        $this->accepter = new ArrayCollection();
+        $this->userAccepte = new ArrayCollection();
     }
+
+/**
+     * @var Collection<int, self>
+     */
+    #[ORM\ManyToMany(targetEntity: self::class, mappedBy: 'demander')]
+    private Collection $usersDemande;
+
+    #[ORM\JoinTable(name: "user_demande")]
+    #[JoinColumn(name: 'user_id', referencedColumnName: 'id')]
+    #[InverseJoinColumn(name: 'demander_id', referencedColumnName: 'id')]
+    #[ORM\ManyToMany(targetEntity: 'User', inversedBy: 'demander')]
+    private Collection $demander;
+
+    /**
+     * @var Collection<int, self>
+     */
+    #[ORM\ManyToMany(targetEntity: self::class, inversedBy: 'userAccepte')]
+    #[ORM\JoinTable(name: "user_accepter",
+        joinColumns: [new ORM\JoinColumn(name: "user_id", referencedColumnName: "id")],
+        inverseJoinColumns: [new ORM\JoinColumn(name: "accepter_id", referencedColumnName:"id")]
+    )]
+    private Collection $accepter;
+    
+    #[ORM\ManyToMany(targetEntity: self::class, mappedBy: 'accepter')]
+    private Collection $userAccepte;
 
     public function getId(): ?int
     {
@@ -307,7 +336,20 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    
+    /**
+     * @return Collection<int, self>
+     */
+    public function getDemander(): Collection
+    {
+        return $this->demander;
+    }
+
+    public function addDemander(self $demander): static
+    {
+        if (!$this->demander->contains($demander)) {
+            $this->demander->add($demander);
+        }
+    }
     /**
      * @return Collection<int, Fichier>
      */
@@ -324,6 +366,89 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         }
 
         return $this;
+    }
+
+    public function removeDemander(self $demander): static
+    {
+        $this->demander->removeElement($demander);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, self>
+     */
+    public function getUsersDemande(): Collection
+    {
+        return $this->usersDemande;
+    }
+
+    public function addUsersDemande(self $usersDemande): static
+    {
+        if (!$this->usersDemande->contains($usersDemande)) {
+            $this->usersDemande->add($usersDemande);
+            $usersDemande->adddemander($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUsersDemande(self $usersDemande): static
+    {
+        if ($this->usersDemande->removeElement($usersDemande)) {
+            $usersDemande->removedemander($this);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, self>
+     */
+    public function getAccepter(): Collection
+    {
+        return $this->accepter;
+    }
+
+    public function addAccepter(self $accepter): static
+    {
+        if (!$this->accepter->contains($accepter)) {
+            $this->accepter->add($accepter);
+        }
+
+        return $this;
+    }
+
+    public function removeAccepter(self $accepter): static
+    {
+        $this->accepter->removeElement($accepter);
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, self>
+     */
+    public function getUserAccepte(): Collection
+    {
+        return $this->userAccepte;
+    }
+
+    public function addUserAccepte(self $userAccepte): static
+    {
+        if (!$this->userAccepte->contains($userAccepte)) {
+            $this->userAccepte->add($userAccepte);
+            $userAccepte->addAccepter($this);
+        }
+
+        return $this;
+    }
+
+    public function removeUserAccepte(self $userAccepte): static
+    {
+        if ($this->userAccepte->removeElement($userAccepte)) {
+            $userAccepte->removeAccepter($this);
+        }
     }
 
     public function removeFichier(Fichier $fichier): static
