@@ -33,16 +33,16 @@ jobs:
         image: mysql:8.4
         env:
           MYSQL_ROOT_PASSWORD: ci-root-only
-          MYSQL_DATABASE: cyber3_test
-          MYSQL_USER: cyber3_test
-          MYSQL_PASSWORD: cyber3_test
+          MYSQL_DATABASE: share_exam_test
+          MYSQL_USER: share_exam_test
+          MYSQL_PASSWORD: share_exam_test
         ports: ['3306:3306']
         options: >-
           --health-cmd="mysqladmin ping -h localhost -pci-root-only"
           --health-interval=5s --health-timeout=5s --health-retries=30
     env:
       APP_ENV: test
-      DATABASE_URL: 'mysql://cyber3_test:cyber3_test@127.0.0.1:3306/cyber3?serverVersion=8.4&charset=utf8mb4'
+      DATABASE_URL: 'mysql://share_exam_test:share_exam_test@127.0.0.1:3306/share_exam?serverVersion=8.4&charset=utf8mb4'
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v4
