@@ -10,7 +10,7 @@ jobs:
     steps:
       - name: Update project and clear cache
         run: |
-          cd /var/www/html/gestion-TP2
+          cd /var/www/html/share_exam
           git pull origin main
           composer install --optimize-autoloader
           php bin/console doctrine:migrations:migrate --no-interaction
