@@ -33,7 +33,9 @@ final class ProfileFormType extends AbstractType
         if ($options['can_manage_roles']) {
             $builder->add('roles', ChoiceType::class, [
                 'label' => 'Rôles',
-                'choices' => ['Administrateur' => 'ROLE_ADMIN'],
+                'choices' => [  'Utilisateur' => 'ROLE_USER',
+                                'Administrateur' => 'ROLE_ADMIN'
+                            ],
                 'multiple' => true,
                 'expanded' => true,
             ]);
