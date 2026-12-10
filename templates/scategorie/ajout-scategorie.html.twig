@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% block title %}
+    {{parent()}}sous-catégories
+{% endblock %}
+{% block body %}
+    <div class="container-fluid">
+        <h1 class="text-center text-primary mt-4 pt-4 display-1 fw-bold">Ajouter une sous-catégories</h1>
+        {{form(form)}}
+    </div>
+{% endblock %}

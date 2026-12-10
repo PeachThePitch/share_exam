@@ -30,14 +30,25 @@
 									<a class="nav-link" href="{{path('app_admin_users')}}">liste utilisateur</a>
 								</li>
 							{% endif %}
-
 							<li class="nav-item">
 								<a class="nav-link" href="{{path('app_change_password')}}">changer mdp</a>
 							</li>
 							<li class="nav-item">
 								<a class="nav-link" href="{{ logout_path() }}">deconnexion</a>
 							</li>
-
+							<li class="nav-item dropdown">
+							<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+								Contact
+							</a>
+							<ul class="dropdown-menu">
+								<li class="nav-item">
+									<a class="nav-link" href="{{path('app_contact')}}">Nouveau contact</a>
+								</li>
+								<li class="nav-item">
+									<a class="nav-link" href="{{path('app_liste_contacts')}}">Liste contact</a>
+								</li>
+							</ul>
+						</li>
 						{% else %}
 							<li class="nav-item">
 								<a class="nav-link" href="{{path('app_register')}}">inscription</a>
@@ -46,8 +57,41 @@
 								<a class="nav-link" href="{{path('app_login')}}">connexion</a>
 							</li>
 						{% endif %}
-					</ul>
+						{% if is_granted('ROLE_ADMIN') or is_granted('ROLE_MOD')%}
+							<li class="nav-item dropdown">
+								<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+									Catégories
+								</a>
+								<ul class="dropdown-menu">
+									<li class="nav-item">
+										<a class="nav-link" href="{{path('app_categories')}}">Nouvelle catégories</a>
+									</li>
+									<li class="nav-item">
+										<a class="nav-link" href="{{path('app_liste_categories')}}">Liste catégories</a>
+									</li>
+									<li class="nav-item">
+										<a class="nav-link" href="{{path('app_ajout-scategorie')}}">Ajouter sous categoris</a>
+									</li>
 
+
+								</ul>
+							</li>
+							<li class="nav-item dropdown">
+								<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+									Fichier
+								</a>
+								<ul class="dropdown-menu">
+									<li class="nav-item">
+										<a class="nav-link" href="{{path('app_ajout_fichier')}}">Ajout Fichier</a>
+									</li>
+
+									<li class="nav-item">
+										<a class="nav-link" href="{{path('app_liste_fichiers_par_utilisateur')}}">liste Fichier par utilisateur</a>
+									</li>
+								</ul>
+							</li>
+						{% endif %}
+					</ul>
 				</div>
 			</div>
 		</nav>
@@ -55,6 +99,7 @@
 
 		{% block body %}{% endblock %}
 		{% block javascripts %}
+            {% block importmap %}{% endblock %}
 			<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
 		{% endblock %}
 
